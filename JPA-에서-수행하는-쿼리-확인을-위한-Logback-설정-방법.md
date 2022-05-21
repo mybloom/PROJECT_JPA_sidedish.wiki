@@ -54,6 +54,7 @@ Spring/Hibernate 클래스 에는 SQL 생성/매개변수 설정을 로깅하는
 
 1. [DEBUG] [Test worker] [org.hibernate.SQL]  이 부분은 `org.hibernate.SQL: debug` 셋팅
 2. Hibernate: 이 부분은 `spring.jpa.properties.hibernate.show_sql=true` 셋팅 
+- 2번 방법은 사용하지 않고, Logger를 이용한 1번 방법만 사용하였다.
 
 ```log
 15:46:21.696 [DEBUG] [Test worker] [org.hibernate.SQL] - 
