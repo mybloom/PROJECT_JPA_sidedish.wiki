@@ -209,9 +209,6 @@ log.debug("Current count is {}", count);
     </configuration>
     ```
 
-> logback.xml file syntax diagram
-- <img src="logback_xml_file_syntax_diagram.png">
-
 > configuration 태그 구성요소
 1. `root`     : 최대 1개 
 2. `appender` : 0개 이상  
