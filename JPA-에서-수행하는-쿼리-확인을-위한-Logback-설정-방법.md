@@ -407,7 +407,47 @@ log.debug("Current count is {}", count);
 ## 기타 할 수 있는 설정
 - SQL문 로그를 기타 로그 파일과 분리
 
+---
 
+## 결론! 설정한 logback.xml 파일
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration>
+<configuration debug="true">
+  <!--ConsoleAppender-->
+  <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+    <layout class="ch.qos.logback.classic.PatternLayout">
+      <Pattern>%d{HH:mm:ss.SSS} [%-5level] [%thread] [%logger{36}] - %m%n</Pattern>
+    </layout>
+  </appender>
+
+  <!--FileAppender-->
+  <property name="LOG_DIR" value="C:/_NDATA" />
+  <appender name="FILE" class="ch.qos.logback.core.FileAppender">
+    <file>${LOG_DIR}/sidedish_tests.log</file>
+    <append>true</append>
+    <layout>
+      <pattern>%d{HH:mm:ss.SSS} [%-5level] [%thread] [%logger{36}] - %msg%n</pattern>
+    </layout>
+  </appender>
+
+
+  <!-- 1. Output SQL to console-->
+  <logger name="org.hibernate.SQL" additivity="true" level="DEBUG" >
+    <appender-ref ref="FILE"/>
+  </logger>
+
+  <!-- 2. Output SQL parameters-->
+  <logger name="org.hibernate.type.descriptor.sql.BasicBinder" additivity="true" level="TRACE" >
+    <appender-ref ref="FILE"/>
+  </logger>
+
+  <root level="DEBUG">
+    <appender-ref ref="STDOUT" />
+  </root>
+</configuration>
+```
 
 ---
 
