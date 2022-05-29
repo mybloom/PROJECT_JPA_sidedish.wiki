@@ -456,6 +456,8 @@ log.debug("Current count is {}", count);
 - sql 셋팅법 정리 : https://www.baeldung.com/sql-logging-spring-boot
 - about logback : https://www.baeldung.com/logback
 - 공식메뉴얼 : https://logback.qos.ch/manual/appenders.html
+- Logging 스프링 공식 메뉴얼 : https://docs.spring.io/spring-boot/docs/current/reference/html/features.html#features.logging
+ - 색깔 지정등도 할 수 있다.
 
 
 > 추가적으로 알게 된 키워드
